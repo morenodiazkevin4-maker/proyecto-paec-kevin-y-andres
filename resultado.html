@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado del compromiso</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <h1>¡Gracias por participar!</h1>
+
+    <main>
+        <p>Hola, <b id="nombre"></b>. Tu compromiso quedó registrado.</p>
+        <p><b>Edad:</b> <span id="edad"></span></p>
+        <p><b>Grupo:</b> <span id="grupo"></span></p>
+        <p><b>Residuo que generas más:</b> <span id="residuo"></span></p>
+        <p><b>¿Separas tus residuos?:</b> <span id="separa"></span></p>
+        <p><b>Acción que realizas:</b> <span id="accion"></span></p>
+        <p><b>Tu compromiso:</b> <span id="compromiso"></span></p>
+        <p><b>Comentario o propuesta:</b> <span id="comentario"></span></p>
+
+        <h2>Resultado del reto</h2>
+        <p>
+            Si evitas usar <span id="botellas"></span> botellas por semana,
+            en cuatro semanas podrías evitar aproximadamente
+            <b><span id="mes"></span></b> botellas.
+        </p>
+        <p>¡Cada acción cuenta para cuidar nuestro entorno!</p>
+    </main>
+
+    <p><a href="formulario.html">Regresar al formulario</a></p>
+    <p><a href="index.html">Volver al inicio</a></p>
+
+    <script>
+        // Obtiene las respuestas que se enviaron desde formulario.html
+        const datos = new URLSearchParams(window.location.search);
+
+        // Coloca cada respuesta en su lugar de la página.
+        // textContent muestra el texto de forma segura.
+        const campos = [
+            "nombre", "edad", "grupo", "residuo",
+            "separa", "accion", "compromiso", "comentario"
+        ];
+
+        campos.forEach(function(campo) {
+            document.getElementById(campo).textContent =
+                datos.get(campo) || "No especificado";
+        });
+
+        const botellas = Math.max(0, Math.min(500, parseInt(datos.get("botellas"), 10) || 0));
+        document.getElementById("botellas").textContent = botellas;
+        document.getElementById("mes").textContent = botellas * 4;
+    </script>
+</body>
+</html>
